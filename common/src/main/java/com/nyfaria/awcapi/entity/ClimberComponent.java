@@ -463,7 +463,7 @@ public class ClimberComponent {
             float slipperiness = 0.91f;
 
             if (mob.onGround()) {
-                BlockPos offsetPos = new BlockPos(mob.blockPosition()).relative(groundDirection.getLeft());
+                BlockPos offsetPos = mob.blockPosition().relative(groundDirection.getLeft());
                 slipperiness = climber.getBlockSlipperiness(offsetPos);
             }
 
@@ -541,7 +541,7 @@ public class ClimberComponent {
 
         if (mob.onGround()) {
             mob.fallDistance = 0;
-            BlockPos offsetPos = new BlockPos(mob.blockPosition()).relative(groundDirection.getLeft());
+            BlockPos offsetPos = mob.blockPosition().relative(groundDirection.getLeft());
             slipperiness = climber.getBlockSlipperiness(offsetPos);
         }
 

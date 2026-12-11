@@ -138,9 +138,9 @@ public class ClientClimberHelper {
 
         poseStack.translate(x, y, z);
 
-        poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
-        poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
-        poseStack.mulPose(Axis.YP.rotationDegrees(Math.signum(0.5f - componentY - componentZ - componentX) * yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(yaw));
+        poseStack.rotate(Axis.XP.rotationDegrees(pitch));
+        poseStack.rotate(Axis.YP.rotationDegrees(Math.signum(0.5f - componentY - componentZ - componentX) * yaw));
 
         return true;
     }
@@ -186,9 +186,9 @@ public class ClientClimberHelper {
         float z = attachmentOffsetZ - (float) normal.z * verticalOffset;
 
         // Reverse the transformations in opposite order
-        poseStack.mulPose(Axis.YP.rotationDegrees(-Math.signum(0.5f - componentY - componentZ - componentX) * yaw));
-        poseStack.mulPose(Axis.XP.rotationDegrees(-pitch));
-        poseStack.mulPose(Axis.YP.rotationDegrees(-yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(-Math.signum(0.5f - componentY - componentZ - componentX) * yaw));
+        poseStack.rotate(Axis.XP.rotationDegrees(-pitch));
+        poseStack.rotate(Axis.YP.rotationDegrees(-yaw));
 
         // Debug rendering
         if (Minecraft.getInstance().debugEntries.isCurrentlyEnabled(DebugScreenEntries.ENTITY_HITBOXES)) {
